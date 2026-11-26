@@ -64,6 +64,7 @@ export const patchProject = internalMutation({
     id: v.id("agencyProjects"),
     titleAr: v.optional(v.string()),
     descriptionAr: v.optional(v.string()),
+    liveUrl: v.optional(v.string()),
     clearLiveUrl: v.optional(v.boolean()),
   },
   handler: async (ctx, { id, clearLiveUrl, ...patch }) => {

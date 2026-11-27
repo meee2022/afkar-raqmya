@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import {
   ArrowUpLeft,
@@ -14,6 +14,8 @@ import Logo from "./Logo";
 
 export default function Layout({ children }: { children?: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const mainContent = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
   const settings = useSettings();
   useEffect(() => {
@@ -21,25 +23,48 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname]);
   useEffect(() => {
+    if (!open) return;
     const close = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        menuToggle.current?.focus();
+      }
+    };
+    const desktop = window.matchMedia("(width > 850px)");
+    const closeOnDesktop = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false);
     };
     document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
-  }, []);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("keydown", close);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [open]);
   return (
     <div className="site-shell" dir="rtl">
       <a className="skip-link" href="#main-content">
         تخطّ إلى المحتوى
       </a>
-      <header className="site-header">
+      <header
+        className="site-header"
+        onBlur={(event) => {
+          if (
+            open &&
+            event.relatedTarget &&
+            !event.currentTarget.contains(event.relatedTarget)
+          ) {
+            setOpen(false);
+          }
+        }}
+      >
         <div className="container header-inner">
           <Link
             to="/"
             aria-label={`${SITE_NAME} — الرئيسية`}
             className="brand-link"
           >
-            <Logo size={26} />
+            <Logo size={22} />
           </Link>
           <nav className="desktop-nav" aria-label="التنقل الرئيسي">
             {NAV.map((n) => (
@@ -48,46 +73,63 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
               </NavLink>
             ))}
           </nav>
-          <Link to="/contact" className="header-contact">
-            ابدأ عالمك <ArrowUpLeft size={19} aria-hidden="true" />
-          </Link>
-          <a
-            className="contact-float"
-            aria-label="تحدث معنا عبر واتساب"
-            href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("مرحبًا عالم الكود، أود التحدث عن مشروعي.")}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle size={24} aria-hidden="true" />
-            <span>نتحدث؟</span>
-          </a>
-          <button
-            type="button"
-            className="mobile-toggle"
-            aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
+          <div className="header-actions">
+            <Link to="/contact" className="header-contact">
+              ابدأ عالمك <ArrowUpLeft size={19} aria-hidden="true" />
+            </Link>
+            <a
+              className="header-whatsapp"
+              aria-label="تحدث معنا عبر واتساب"
+              href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("مرحبًا عالم الكود، أود التحدث عن مشروعي.")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle size={22} aria-hidden="true" />
+            </a>
+            <button
+              ref={menuToggle}
+              type="button"
+              className="mobile-toggle"
+              aria-label={open ? "إغلاق القائمة" : "فتح القائمة"}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            </button>
+          </div>
         </div>
-        {open && (
-          <nav
-            id="mobile-navigation"
-            className="mobile-nav"
-            aria-label="التنقل على الجوال"
-          >
+        <nav
+          hidden={!open}
+          id="mobile-navigation"
+          className="mobile-nav"
+          aria-label="التنقل على الجوال"
+        >
+          <div className="container">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} onClick={() => setOpen(false)}>
+              <NavLink
+                key={n.to}
+                to={n.to}
+                onClick={(event) => {
+                  if (
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
+                  )
+                    return;
+                  setOpen(false);
+                  mainContent.current?.focus({ preventScroll: true });
+                }}
+              >
                 {n.label}
                 <ArrowUpLeft size={18} aria-hidden="true" />
               </NavLink>
             ))}
-          </nav>
-        )}
+          </div>
+        </nav>
       </header>
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" ref={mainContent} tabIndex={-1}>
         <Suspense
           fallback={
             <div className="container section" role="status">
@@ -103,7 +145,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
           <div className="footer-top">
             <div className="footer-brand">
               <Link to="/" aria-label={SITE_NAME}>
-                <Logo size={26} inverse />
+                <Logo size={22} inverse />
               </Link>
               <p>نكتب الكود.. ونبني عالمك.</p>
             </div>

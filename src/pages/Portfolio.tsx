@@ -61,7 +61,7 @@ export default function Portfolio() {
         ) : filtered.length ? (
           <div className="project-grid portfolio-grid">
             {filtered.map((p) => (
-              <ProjectTile key={p._id} project={p} />
+              <ProjectTile key={p._id} project={p} headingLevel="h2" />
             ))}
           </div>
         ) : (

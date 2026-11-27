@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowUpLeft, Check } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft } from "lucide-react";
 import { Link } from "react-router-dom";
+import { sortPortfolioProjects } from "../../shared/projects";
 import Seo from "../components/Seo";
 import {
   ProjectTile,
@@ -12,13 +13,11 @@ import { SERVICES } from "../data/site";
 
 export default function Home() {
   const { projects, loading } = useProjects();
-  const selected = [
+  const selected = sortPortfolioProjects([
     ...projects.filter((p) => p.featured),
     ...projects.filter((p) => !p.featured),
-  ].slice(0, 3);
-  const hero =
-    projects.find((p) => p.seedKey === "s0" || p.slug === "marasi-boats") ??
-    selected[0];
+  ]).slice(0, 3);
+  const hero = selected.find((p) => p.imageUrl) ?? selected[0];
   return (
     <>
       <Seo
@@ -34,10 +33,8 @@ export default function Home() {
             ونبني عالمك.
           </h1>
           <p>
-            عالمك الرقمي يبدأ بسطر كود.
-            <br />
-            برامج ومواقع وتطبيقات وفيديو وعروض تحكي مشروعك
-            <br className="desktop-break" /> بالطريقة التي يستحقها.
+            عالمك الرقمي يبدأ بسطر كود. برامج ومواقع وتطبيقات وفيديو وعروض تحكي
+            مشروعك بالطريقة التي يستحقها.
           </p>
           <div className="hero-actions">
             <Link className="button" to="/contact">
@@ -51,7 +48,7 @@ export default function Home() {
             <span className="gold-line" /> من قطر، لأفكار تستحق أن تُرى.
           </div>
         </div>
-        <div className="hero-stage">
+        <figure className="hero-stage">
           <div className="hero-arch">
             <img
               className="hero-mark"
@@ -62,21 +59,13 @@ export default function Home() {
               aria-hidden="true"
             />
             <div className="hero-window">
-              <div className="window-bar">
-                <span>
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <b dir="ltr">CODE WORLD / SELECTED WORK</b>
-              </div>
               {hero?.imageUrl ? (
                 <img
                   src={hero.imageUrl}
                   alt={`معاينة ${hero.titleAr}`}
-                  width={1000}
-                  height={720}
-                  loading="eager"
+                  width={1366}
+                  height={850}
+                  fetchPriority="high"
                 />
               ) : (
                 <div className="hero-brand-placeholder">
@@ -89,29 +78,28 @@ export default function Home() {
                 </div>
               )}
             </div>
-            <div className="hero-seal" aria-hidden="true">
-              <img src="/cw-globe.svg" alt="" width={55} height={55} />
-              <span>عالمك يبدأ بسطر كود</span>
-            </div>
           </div>
-          <div className="hero-project-caption">
-            <span>
-              {hero?.titleAr.split(" — ")[0] || "عالم الكود"}
-            </span>
-            <span>
-              تصميم وتطوير <ArrowUpLeft size={17} aria-hidden="true" />
-            </span>
-          </div>
-        </div>
+          <figcaption className="hero-caption">
+            {hero ? (
+              <Link
+                className="hero-project-caption"
+                to={`/portfolio/${hero.slug || hero._id}`}
+              >
+                <bdi>{hero.titleAr.split(" — ")[0]}</bdi>
+                <span>
+                  تفاصيل المشروع <ArrowUpLeft size={17} aria-hidden="true" />
+                </span>
+              </Link>
+            ) : (
+              <span className="hero-project-caption">عالم الكود</span>
+            )}
+          </figcaption>
+        </figure>
       </section>
-      <div className="expertise-strip">
-        <div className="container">
-          {["التصميم", "التقنية", "الهوية", "التجربة", "الإطلاق"].map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-      </div>
-      <section className="section container" aria-labelledby="home-work-title">
+      <section
+        className="home-work section container"
+        aria-labelledby="home-work-title"
+      >
         <div className="section-heading">
           <div>
             <h2 id="home-work-title">عوالم بنيناها لعملائنا.</h2>
@@ -122,7 +110,7 @@ export default function Home() {
           </Link>
         </div>
         {loading ? (
-          <ProjectSkeletons />
+          <ProjectSkeletons selected />
         ) : selected.length ? (
           <div className="selected-grid">
             {selected.map((p, i) => (
@@ -212,7 +200,6 @@ export default function Home() {
                 <h3>{s.t}</h3>
                 <p>{s.d}</p>
               </div>
-              <Check size={18} aria-hidden="true" />
             </li>
           ))}
         </ol>

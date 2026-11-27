@@ -66,6 +66,7 @@ export const patchProject = internalMutation({
     descriptionAr: v.optional(v.string()),
     liveUrl: v.optional(v.string()),
     clearLiveUrl: v.optional(v.boolean()),
+    isActive: v.optional(v.boolean()),
   },
   handler: async (ctx, { id, clearLiveUrl, ...patch }) => {
     await ctx.db.patch(id, clearLiveUrl ? { ...patch, liveUrl: undefined } : patch);

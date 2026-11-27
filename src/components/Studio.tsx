@@ -44,16 +44,17 @@ export function PageIntro({
 export function ProjectTile({
   project,
   large = false,
+  headingLevel = "h3",
 }: {
   project: AgencyProject;
   large?: boolean;
+  headingLevel?: "h2" | "h3";
 }) {
+  const Heading = headingLevel;
   return (
     <article className={`project-tile ${large ? "project-tile-large" : ""}`}>
-      <Link
+      <div
         className={`project-image ${project.phone ? "project-image-phone" : ""}`}
-        to={`/portfolio/${project.slug || project._id}`}
-        aria-label={`تفاصيل مشروع ${project.titleAr}`}
       >
         {project.imageUrl ? (
           <img
@@ -70,33 +71,35 @@ export function ProjectTile({
             <span>{project.titleAr}</span>
           </div>
         )}
-      </Link>
+      </div>
       <div className="project-caption">
-        <div>
-          <span className="project-category">{project.category}</span>
-          <h3>
-            <Link to={`/portfolio/${project.slug || project._id}`}>
-              {project.titleAr.split(" — ")[0]}
-            </Link>
-          </h3>
-          <p>{project.descriptionAr}</p>
-        </div>
-        <Link
-          className="project-open"
-          to={`/portfolio/${project.slug || project._id}`}
-          aria-label={`فتح تفاصيل ${project.titleAr}`}
-        >
+        <span className="project-category">{project.category}</span>
+        <Heading className="project-title">
+          <Link to={`/portfolio/${project.slug || project._id}`}>
+            <bdi>{project.titleAr.split(" — ")[0]}</bdi>
+          </Link>
+        </Heading>
+        <span className="project-open" aria-hidden="true">
           <ArrowUpLeft size={22} strokeWidth={1.4} aria-hidden="true" />
-        </Link>
+        </span>
+        <p>{project.descriptionAr}</p>
       </div>
     </article>
   );
 }
-export function ProjectSkeletons() {
+export function ProjectSkeletons({ selected = false }: { selected?: boolean }) {
   return (
-    <div className="project-grid" role="status" aria-label="جارٍ تحميل الأعمال">
+    <div
+      className={selected ? "selected-grid" : "project-grid portfolio-grid"}
+      role="status"
+    >
+      <div
+        className={
+          selected ? "skeleton-project project-tile-large" : "skeleton-project"
+        }
+      />
       <div className="skeleton-project" />
-      <div className="skeleton-project" />
+      {selected && <div className="skeleton-project" />}
       <span className="sr-only">جارٍ تحميل الأعمال…</span>
     </div>
   );
@@ -106,11 +109,7 @@ export function StudioCta() {
     <section className="studio-cta">
       <div className="container cta-inner">
         <div>
-          <h2>
-            كل فكرة
-            <br />
-            تستحق عالمًا.
-          </h2>
+          <h2>كل فكرة تستحق عالمًا.</h2>
           <p>شاركنا ما تطمح إليه، ولنبدأ من الخطوة المناسبة لمشروعك.</p>
         </div>
         <Link className="button button-cream" to="/contact">

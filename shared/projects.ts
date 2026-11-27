@@ -1,3 +1,5 @@
+import { PORTFOLIO_ADDITIONS } from "./portfolioAdditions";
+
 export interface AgencyProject {
   _id: string;
   titleAr: string;
@@ -48,8 +50,34 @@ const SLUGS: Record<string, string> = {
   s25: "anshitati",
   s26: "q-edu",
 };
+const EDUCATIONAL_PROJECT_KEYS = new Set([
+  "s4",
+  "s7",
+  "s8",
+  "s9",
+  "s14",
+  "s18",
+  "s22",
+  "s24",
+  "s25",
+  "s26",
+]);
+const EDUCATIONAL_TAG = "تعليمي";
+const SCHOOL_SITE_SLUGS = new Set([
+  "radda",
+  "nora-coordinator",
+  "qatar-pe",
+  "anshitati",
+  "q-edu",
+  "school-attendance",
+  "academic-coordination",
+  "multi-school-attendance",
+  "physical-education-platform",
+  "school-psychology",
+  "al-rafiqa",
+]);
 // Bootstrap only. Database rows, including their active state, are authoritative.
-export const PROJECT_CATALOG: AgencyProject[] = [
+const ORIGINAL_PROJECTS: AgencyProject[] = [
   {
     _id: "s0",
     titleAr: "Marasi Boats — رحلات بحرية فاخرة",
@@ -120,7 +148,6 @@ export const PROJECT_CATALOG: AgencyProject[] = [
     videoUrl: "/videos/radda.mp4",
     color: "",
     accent: "#38bdf8",
-    liveUrl: "https://radda-pearl-diving.vercel.app/",
   },
   {
     _id: "s5",
@@ -338,7 +365,6 @@ export const PROJECT_CATALOG: AgencyProject[] = [
     videoUrl: null,
     color: "",
     accent: "#7A1630",
-    liveUrl: "https://nora.athr.qa/",
   },
   {
     _id: "s23",
@@ -364,7 +390,6 @@ export const PROJECT_CATALOG: AgencyProject[] = [
     videoUrl: null,
     color: "",
     accent: "#1B1F5E",
-    liveUrl: "https://qatarpe.vercel.app/",
   },
   {
     _id: "s25",
@@ -377,7 +402,6 @@ export const PROJECT_CATALOG: AgencyProject[] = [
     videoUrl: null,
     color: "",
     accent: "#3B4A8C",
-    liveUrl: "https://qstss.pages.dev/",
   },
   {
     _id: "s26",
@@ -398,9 +422,23 @@ export const PROJECT_CATALOG: AgencyProject[] = [
   slug: SLUGS[p._id],
   featured: index < 4,
   sortOrder: index,
-  tags: [],
+  tags: EDUCATIONAL_PROJECT_KEYS.has(p._id) ? [EDUCATIONAL_TAG] : [],
   isActive: true,
 }));
+
+export const PROJECT_CATALOG: AgencyProject[] = [
+  ...ORIGINAL_PROJECTS,
+  ...PORTFOLIO_ADDITIONS.map((project, index) => ({
+    ...project,
+    _id: project.slug,
+    seedKey: project.slug,
+    imageUrl: project.imageUrl ?? `/previews/${project.slug}.webp`,
+    videoUrl: `/videos/${project.slug}.mp4`,
+    featured: false,
+    sortOrder: ORIGINAL_PROJECTS.length + index,
+    isActive: true,
+  })),
+];
 
 export function catalogMatch(p: { seedKey?: string; titleAr: string }) {
   return PROJECT_CATALOG.find((c) =>
@@ -410,12 +448,29 @@ export function catalogMatch(p: { seedKey?: string; titleAr: string }) {
   );
 }
 
+export function sortPortfolioProjects(projects: readonly AgencyProject[]) {
+  const other: AgencyProject[] = [];
+  const educational: AgencyProject[] = [];
+  for (const project of projects) {
+    const isEducational =
+      project.tags?.includes(EDUCATIONAL_TAG) ||
+      project.category === EDUCATIONAL_TAG ||
+      catalogMatch(project)?.tags?.includes(EDUCATIONAL_TAG);
+    (isEducational ? educational : other).push(project);
+  }
+  return [...other, ...educational];
+}
+
 // Compatibility with existing database rows. Enrich rows, never concatenate bootstrap rows.
 export function normalizeProject(p: AgencyProject): AgencyProject {
   const fallback = catalogMatch(p);
+  const slug = p.slug ?? fallback?.slug ?? p._id;
   return {
     ...p,
-    slug: p.slug ?? fallback?.slug ?? p._id,
+    slug,
+    liveUrl: SCHOOL_SITE_SLUGS.has(fallback?.slug ?? slug)
+      ? undefined
+      : p.liveUrl,
     phone: p.phone ?? fallback?.phone ?? false,
     featured: p.featured ?? fallback?.featured ?? false,
     imageUrl: p.imageUrl || fallback?.imageUrl || null,

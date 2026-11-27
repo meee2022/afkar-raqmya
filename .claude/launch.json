@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "bshayer",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["E:/projects/bshayer/node_modules/vite/bin/vite.js", "E:/projects/bshayer", "--host", "127.0.0.1", "--port", "5180", "--strictPort"],
+      "port": 5180
     }
   ]
 }

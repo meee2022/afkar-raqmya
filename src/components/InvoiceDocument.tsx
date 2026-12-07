@@ -1,5 +1,6 @@
 // Printable A4 invoice / quotation in the Code World identity (Arabic + English).
 import Logo from "./Logo";
+import { CR_NUMBER, LEGAL_NAME_EN } from "../data/site";
 
 export type DocItem = { description: string; qty: number; unitPrice: number };
 export type DocData = {
@@ -525,7 +526,7 @@ export default function InvoiceDocument({
               color: GD,
             }}
           >
-            INNOVATE TO MAKE AN IMPACT
+            {LEGAL_NAME_EN.toUpperCase()}
           </span>
         </span>
         <span
@@ -538,7 +539,7 @@ export default function InvoiceDocument({
         >
           {contact?.phone && <span>{contact.phone}</span>}
           {contact?.email && <span>{contact.email}</span>}
-          {billing?.crNumber && <span>C.R. {billing.crNumber}</span>}
+          <span>C.R. {billing?.crNumber || CR_NUMBER}</span>
         </span>
       </div>
     </div>

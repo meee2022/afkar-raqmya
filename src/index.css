@@ -1601,8 +1601,11 @@ html:has(.site-shell) {
 }
 .footer-bottom {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
   align-items: center;
   justify-content: center;
+  text-align: center;
   border-top: 1px solid #75434b;
   padding-top: 14px;
   color: #d9c5bf;

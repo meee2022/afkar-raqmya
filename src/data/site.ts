@@ -1,5 +1,9 @@
 export const SITE_NAME = "عالم الكود";
 export const SITE_EN = "Code World";
+// As registered with MOCI (Qatar).
+export const LEGAL_NAME_AR = "كود وورلد للحلول الرقمية والبرمجية ذ.م.م";
+export const LEGAL_NAME_EN = "Code World for Digital and Software Solutions W.L.L.";
+export const CR_NUMBER = "259466";
 // No legacy domain is assumed. Set this before publishing to the official domain.
 export const SITE_URL = (
   import.meta.env.VITE_SITE_URL || window.location.origin

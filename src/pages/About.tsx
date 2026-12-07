@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import Seo from "../components/Seo";
 import { PageIntro, StudioCta } from "../components/Studio";
 import { useProjects } from "../hooks/useProjects";
+import { CR_NUMBER, LEGAL_NAME_AR } from "../data/site";
 export default function About() {
   const { projects, loading } = useProjects();
   return (
@@ -32,6 +33,10 @@ export default function About() {
             <p>
               من الدوحة، نعمل على حلول رقمية للأعمال والأفراد، مع تواصل مباشر
               ونطاق عمل واضح ومتابعة حسب الاتفاق.
+            </p>
+            <p className="about-legal">
+              شركة مسجّلة رسميًا في قطر باسم «{LEGAL_NAME_AR}»، سجل تجاري رقم{" "}
+              <bdi>{CR_NUMBER}</bdi>.
             </p>
             <Link className="text-link" to="/portfolio">
               شاهد ذلك في أعمالنا <ArrowLeft size={19} aria-hidden="true" />

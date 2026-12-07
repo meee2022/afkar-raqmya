@@ -1,4 +1,4 @@
-export const SITE_NAME = "عالم الكود";
+export const SITE_NAME = "كود وورلد";
 export const SITE_EN = "Code World";
 // As registered with MOCI (Qatar).
 export const LEGAL_NAME_AR = "كود وورلد للحلول الرقمية والبرمجية ذ.م.م";

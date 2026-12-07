@@ -20,7 +20,7 @@ export default function ProjectDetail() {
       <div className="container section empty-state">
         <Seo
           title="المشروع غير متاح"
-          description="هذا المشروع غير متاح حاليًا. اكتشف بقية أعمال عالم الكود."
+          description="هذا المشروع غير متاح حاليًا. اكتشف بقية أعمال كود وورلد."
           noIndex
         />
         <h1>هذا المشروع غير متاح حاليًا.</h1>

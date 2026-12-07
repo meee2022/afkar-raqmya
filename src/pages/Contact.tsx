@@ -105,7 +105,7 @@ export default function Contact() {
       <Seo
         title="تواصل معنا"
         path="/contact"
-        description="تحدث مع عالم الكود عن مشروعك عبر النموذج أو واتساب. مواقع وتطبيقات وهوية بصرية في قطر."
+        description="تحدث مع كود وورلد عن مشروعك عبر النموذج أو واتساب. مواقع وتطبيقات وهوية بصرية في قطر."
       />
       <div className="container contact-page">
         <PageIntro title="الأفكار الكبيرة، تبدأ بمحادثة.">
@@ -167,7 +167,7 @@ export default function Contact() {
             {sent ? (
               <div className="contact-success" ref={successRef} tabIndex={-1}>
                 <CheckCircle2 size={48} strokeWidth={1.3} aria-hidden="true" />
-                <h2>وصلت فكرتك إلى عالم الكود.</h2>
+                <h2>وصلت فكرتك إلى كود وورلد.</h2>
                 <p>
                   شكرًا لمشاركة التفاصيل. سنتواصل معك عبر البيانات التي أرسلتها
                   لمناقشة الخطوة التالية.

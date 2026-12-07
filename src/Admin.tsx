@@ -1162,7 +1162,7 @@ function AdminLogin({ onSuccess }: { onSuccess: (token: string) => void }) {
         </div>
         <h1 className="text-3xl font-bold mb-2">تسجيل دخول الإدارة</h1>
         <p className="text-[var(--admin-muted)] text-sm leading-7 mb-7">
-          أدخل البريد الإلكتروني وكلمة المرور لحساب الإدارة للوصول إلى لوحة عالم الكود.
+          أدخل البريد الإلكتروني وكلمة المرور لحساب الإدارة للوصول إلى لوحة كود وورلد.
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -1548,7 +1548,7 @@ export default function Admin() {
                   "لوحة التحكم"}
               </h1>
               <p className="text-xs text-[var(--admin-muted)]">
-                عالم الكود — الإدارة
+                كود وورلد — الإدارة
               </p>
             </div>
           </div>

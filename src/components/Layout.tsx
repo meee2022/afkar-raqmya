@@ -80,7 +80,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
             <a
               className="header-whatsapp"
               aria-label="تحدث معنا عبر واتساب"
-              href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("مرحبًا عالم الكود، أود التحدث عن مشروعي.")}`}
+              href={`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent("مرحبًا كود وورلد، أود التحدث عن مشروعي.")}`}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -187,7 +187,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                 </a>
                 {settings.instagramUrl && (
                   <a
-                    aria-label="عالم الكود على إنستغرام"
+                    aria-label="كود وورلد على إنستغرام"
                     href={settings.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -196,7 +196,7 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
                   </a>
                 )}
                 <a
-                  aria-label="اتصل بعالم الكود"
+                  aria-label="اتصل بكود وورلد"
                   href={`tel:${settings.phone.replace(/\s/g, "")}`}
                 >
                   <Phone size={19} aria-hidden="true" />

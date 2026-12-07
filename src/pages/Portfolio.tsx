@@ -22,7 +22,7 @@ export default function Portfolio() {
       <Seo
         title="أعمالنا"
         path="/portfolio"
-        description="اكتشف أعمال عالم الكود: مواقع وتطبيقات وهويات بصرية، مع صور المشاريع وتفاصيل تنفيذها."
+        description="اكتشف أعمال كود وورلد: مواقع وتطبيقات وهويات بصرية، مع صور المشاريع وتفاصيل تنفيذها."
       />
       <div className="container">
         <PageIntro title="لكل مشروع حكاية. ولكل حكاية عالم.">

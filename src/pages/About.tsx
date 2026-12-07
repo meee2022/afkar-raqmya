@@ -11,11 +11,11 @@ export default function About() {
       <Seo
         title="من نحن"
         path="/about"
-        description="تعرّف على عالم الكود: نجمع فهم الفكرة والتصميم والتطوير لبناء حضور رقمي يعكس قيمة مشروعك."
+        description="تعرّف على كود وورلد: نجمع فهم الفكرة والتصميم والتطوير لبناء حضور رقمي يعكس قيمة مشروعك."
       />
       <div className="container">
         <PageIntro title="من الفكرة إلى عالم يعمل.">
-          عالم الكود. نحول الأفكار إلى مواقع وتطبيقات وهويات بصرية،
+          كود وورلد. نحول الأفكار إلى مواقع وتطبيقات وهويات بصرية،
           بعناية تمتد من أول محادثة إلى لحظة الإطلاق.
         </PageIntro>
         <section className="about-manifesto">
@@ -45,7 +45,7 @@ export default function About() {
           <div className="about-brand">
             <img
               src="/cw-globe-ondark.svg"
-              alt="شعار عالم الكود"
+              alt="شعار كود وورلد"
               width={280}
               height={280}
             />

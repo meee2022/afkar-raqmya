@@ -21,9 +21,9 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="عالم الكود"
+        title="كود وورلد"
         path="/"
-        description="عالم الكود في قطر. برامج ومواقع وتطبيقات وفيديو وأبحاث وعروض تقديمية وهوية بصرية، من الفكرة إلى الإطلاق."
+        description="كود وورلد في قطر. برامج ومواقع وتطبيقات وفيديو وأبحاث وعروض تقديمية وهوية بصرية، من الفكرة إلى الإطلاق."
       />
       <section className="home-hero container">
         <div className="hero-copy">
@@ -71,7 +71,7 @@ export default function Home() {
                 <div className="hero-brand-placeholder">
                   <img
                     src="/cw-globe.svg"
-                    alt="عالم الكود"
+                    alt="كود وورلد"
                     width={160}
                     height={180}
                   />
@@ -91,7 +91,7 @@ export default function Home() {
                 </span>
               </Link>
             ) : (
-              <span className="hero-project-caption">عالم الكود</span>
+              <span className="hero-project-caption">كود وورلد</span>
             )}
           </figcaption>
         </figure>

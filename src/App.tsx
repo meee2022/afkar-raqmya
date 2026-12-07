@@ -25,7 +25,7 @@ export default function App() {
   const { pathname } = useLocation();
   useEffect(() => {
     if (!pathname.startsWith("/admin")) return;
-    document.title = "الإدارة | عالم الكود";
+    document.title = "الإدارة | كود وورلد";
     const meta = document.querySelector('meta[name="robots"]');
     meta?.setAttribute("content", "noindex, nofollow");
     return () => {

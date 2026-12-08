@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Lexend:wght@400;600&family=Sora:wght@800&display=swap" rel="stylesheet">
 <style>
   :root { --m:#7A1630; --md:#4A0E1E; --ink:#2A0913; --gl:#F3E2B6; --g:#C9A35F; --gd:#8F6A2F; --beige:#EBDDC6; }
   * { box-sizing: border-box; margin: 0; }
@@ -22,7 +22,7 @@
   .frame { position: absolute; inset: 70px; display: flex; flex-direction: column; z-index: 2; }
   .top { display: flex; justify-content: space-between; align-items: flex-start; }
   .bot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
-  .logo img { height: 104px; display: block; }
+  .logo img { height: 150px; display: block; margin: -24px -14px -24px 0; }
   .logo span { font: 700 22px Lexend; letter-spacing: .4em; text-indent: .4em; direction: ltr; }
   .light .logo span { color: var(--md); }
   .dark .logo span { color: var(--gl); }
@@ -169,7 +169,7 @@ const POSTS = {
   13: () => duo({k:"App", cat:"نَفَحات", title:"التسبيح <span class='gold'>والقبلة</span>", imgs:["naf-tasbeeh.png","naf-qibla.png"], tall:true, pg:13}),
   14: () => D("Why Code World", `
         <div style="margin:auto 0">
-          <h2>لماذا<br><span class="gold">عالم الكود</span>؟</h2>
+          <h2>لماذا<br><span class="gold" style="font-family:Sora;font-weight:800;letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate">Code World</span>؟</h2>
           <div class="grid2">
             <div class="card"><h4>تصميم عربي أصيل</h4><p>واجهات تُبنى للعربية أولًا</p></div>
             <div class="card"><h4>التزام بالمواعيد</h4><p>جدول واضح منذ البداية</p></div>

@@ -146,6 +146,8 @@ for (const route of routes) {
       url: origin,
       logo: `${origin}/cw-globe.svg`,
       areaServed: "QA",
+      email: "info@codeworld.qa",
+      telephone: "+97466488228",
     }).replace(/</g, "\\u003c");
     html = html.replace(
       "</head>",

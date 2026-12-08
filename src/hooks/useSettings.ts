@@ -4,7 +4,7 @@ import { api } from "../../convex/_generated/api";
 const DEFAULTS = {
   whatsapp: "97466488228",
   phone: "+974 6648 8228",
-  email: "",
+  email: "info@codeworld.qa",
   instagramUrl: "https://www.instagram.com/athartechdesign/",
   twitterUrl: "",
 };

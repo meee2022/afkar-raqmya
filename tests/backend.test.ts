@@ -30,7 +30,7 @@ async function admin(t: ReturnType<typeof setup>) {
   return token;
 }
 const contact = {
-  name: "عميل أثر",
+  name: "عميل تجريبي",
   phone: "+974 1234 5678",
   message: "أريد مناقشة تصميم موقع إلكتروني لمشروعي.",
 };

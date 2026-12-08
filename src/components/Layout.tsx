@@ -8,7 +8,14 @@ import {
   Camera as Instagram,
   Phone,
 } from "lucide-react";
-import { CR_NUMBER, LEGAL_NAME_AR, NAV, SITE_NAME } from "../data/site";
+import {
+  CR_NUMBER,
+  E_LICENSE_NUMBER,
+  LEGAL_NAME_AR,
+  NAV,
+  POLICY_LINKS,
+  SITE_NAME,
+} from "../data/site";
 import { useSettings } from "../hooks/useSettings";
 import Logo from "./Logo";
 
@@ -211,7 +218,20 @@ export default function Layout({ children }: { children?: React.ReactNode }) {
             <span className="footer-legal">
               شركة مسجّلة في قطر · {LEGAL_NAME_AR} · سجل تجاري رقم{" "}
               <bdi>{CR_NUMBER}</bdi>
+              {E_LICENSE_NUMBER && (
+                <>
+                  {" "}
+                  · رخصة تجارة إلكترونية رقم <bdi>{E_LICENSE_NUMBER}</bdi>
+                </>
+              )}
             </span>
+            <nav className="footer-policies" aria-label="السياسات">
+              {POLICY_LINKS.map((l) => (
+                <Link to={l.to} key={l.to}>
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
           </div>
         </div>
       </footer>

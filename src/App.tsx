@@ -9,6 +9,7 @@ const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
 const Packages = lazy(() => import("./pages/Packages"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Policies = lazy(() => import("./pages/Policies"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Admin = lazy(() => import("./Admin"));
 const DocPrint = lazy(() => import("./pages/DocPrint"));
@@ -45,6 +46,10 @@ export default function App() {
           <Route path="packages" element={<Packages />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="terms" element={<Policies kind="terms" />} />
+          <Route path="refund-policy" element={<Policies kind="refund" />} />
+          <Route path="complaints" element={<Policies kind="complaints" />} />
+          <Route path="privacy" element={<Policies kind="privacy" />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -122,3 +122,14 @@ export const SERVICES = [
     icon: "invite",
   },
 ];
+
+// E-commerce licence (MOCI). Fill in once issued; it shows in the footer and policy pages.
+export const E_LICENSE_NUMBER = "";
+
+export const POLICY_UPDATED = "8 ديسمبر 2026";
+export const POLICY_LINKS = [
+  { to: "/terms", label: "الشروط والأحكام" },
+  { to: "/refund-policy", label: "سياسة الاسترجاع" },
+  { to: "/complaints", label: "الشكاوى وحماية المستهلك" },
+  { to: "/privacy", label: "الخصوصية" },
+];

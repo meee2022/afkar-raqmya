@@ -17,6 +17,15 @@ if (
     "VITE_SITE_URL must be the official HTTPS origin without a path.",
   );
 const site = "كود وورلد";
+const readJson = async (f) => JSON.parse(await readFile(resolve(f), "utf8"));
+const services = await readJson("src/data/services.json");
+const faqs = await readJson("src/data/faqs.json");
+const PHONE = "+97466488228";
+const EMAIL = "info@codeworld.qa";
+const INSTAGRAM = "https://www.instagram.com/codeworld.qa/";
+const LEGAL = "Code World for Digital and Software Solutions W.L.L.";
+const ABOUT =
+  "كود وورلد (Code World) شركة قطرية للحلول الرقمية والبرمجية: مواقع وتطبيقات جوال وأنظمة ERP ونقاط بيع وهوية بصرية وفيديو وأبحاث وعروض تقديمية، من الفكرة إلى الإطلاق.";
 const routes = [
   {
     path: "/",
@@ -83,6 +92,32 @@ const escape = (value) =>
         c
       ],
   );
+// Plain HTML inside #root so crawlers that skip JavaScript (AI answer engines)
+// still read the page; React's createRoot replaces it on load.
+const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+const servicesHtml = services
+  .map(
+    (s) =>
+      `<section><h2>${escape(s.title)}</h2><p>${escape(s.description)}</p>${list(s.features.map(escape))}</section>`,
+  )
+  .join("");
+const contactHtml = `<p>واتساب وهاتف: <a href="https://wa.me/${PHONE.slice(1)}">${PHONE}</a> · البريد: <a href="mailto:${EMAIL}">${EMAIL}</a> · إنستجرام: <a href="${INSTAGRAM}">@codeworld.qa</a></p>`;
+const faqHtml = faqs
+  .map((f) => `<h3>${escape(f.q)}</h3><p>${escape(f.a)}</p>`)
+  .join("");
+const bodies = {
+  "/": `<p>${escape(ABOUT)}</p><h2>خدماتنا</h2>${servicesHtml}`,
+  "/services": servicesHtml,
+  "/packages": `<h2>الأسئلة الشائعة</h2>${faqHtml}`,
+  "/about": `<p>${escape(ABOUT)}</p>`,
+};
+const navHtml = `<nav>${routes
+  .slice(0, 6)
+  .map((r) => `<a href="${r.path}">${escape(r.title)}</a>`)
+  .join(" · ")}</nav>`;
+const staticBody = (route) =>
+  `<main>${navHtml}<h1>${escape(route.path === "/" ? "Code World | كود وورلد" : route.title)}</h1><p>${escape(route.description)}</p>${bodies[route.path] ?? ""}${contactHtml}<p>${LEGAL} · السجل التجاري 259466 · رخصة تجارة إلكترونية 351647 · قطر</p></main>`;
+
 const dist = resolve("dist");
 const template = await readFile(resolve(dist, "index.html"), "utf8");
 if (origin && env.VITE_CONVEX_URL) {
@@ -136,36 +171,110 @@ for (const route of routes) {
       /((?:property="og:image"|name="twitter:image")\s+content=")[^"]*/g,
       `$1${escape(image)}`,
     );
-    const org = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Organization",
+    const business = {
+      "@type": "ProfessionalService",
+      "@id": `${origin}/#org`,
       name: site,
       alternateName: "Code World",
-      legalName: "Code World for Digital and Software Solutions W.L.L.",
+      legalName: LEGAL,
+      description: ABOUT,
       identifier: { "@type": "PropertyValue", propertyID: "Qatar C.R.", value: "259466" },
       url: origin,
       logo: `${origin}/cw-globe.svg`,
-      areaServed: "QA",
-      email: "info@codeworld.qa",
-      telephone: "+97466488228",
-    }).replace(/</g, "\\u003c");
+      image: `${origin}/og-image.png`,
+      email: EMAIL,
+      telephone: PHONE,
+      address: { "@type": "PostalAddress", addressCountry: "QA" },
+      areaServed: ["QA", "Gulf Cooperation Council"],
+      knowsLanguage: ["ar", "en"],
+      sameAs: [INSTAGRAM],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "خدماتنا",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.title, description: s.description },
+        })),
+      },
+    };
+    const graph = [business];
+    if (route.path === "/")
+      graph.push({
+        "@type": "WebSite",
+        url: origin,
+        name: site,
+        alternateName: "Code World",
+        inLanguage: "ar",
+        publisher: { "@id": `${origin}/#org` },
+      });
+    else
+      graph.push({
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: site, item: `${origin}/` },
+          { "@type": "ListItem", position: 2, name: route.title, item: origin + route.path },
+        ],
+      });
+    if (route.path === "/packages")
+      graph.push({
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      });
+    const org = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(
+      /</g,
+      "\\u003c",
+    );
     html = html.replace(
       "</head>",
       `<link rel="canonical" href="${escape(origin + route.path)}" /><meta property="og:url" content="${escape(origin + route.path)}" /><script type="application/ld+json">${org}</script></head>`,
     );
   }
-  const dir = route.path === "/" ? dist : resolve(dist, route.path.slice(1));
-  await mkdir(dir, { recursive: true });
-  await writeFile(resolve(dir, "index.html"), html);
+  html = html.replace('<div id="root"></div>', `<div id="root">${staticBody(route)}</div>`);
+  // "/services" is served from services.html, so the canonical URL never redirects
+  // (a services/index.html would answer with a 308 to "/services/").
+  const file =
+    route.path === "/" ? resolve(dist, "index.html") : resolve(dist, `${route.path.slice(1)}.html`);
+  await mkdir(resolve(file, ".."), { recursive: true });
+  await writeFile(file, html);
 }
 await writeFile(
   resolve(dist, "robots.txt"),
   `User-agent: *\nAllow: /\nDisallow: /admin\n${origin ? `\nSitemap: ${origin}/sitemap.xml\n` : ""}`,
 );
+const today = new Date().toISOString().slice(0, 10);
+// llms.txt: a plain summary for AI answer engines (llmstxt.org).
+const base = origin ?? "";
+await writeFile(
+  resolve(dist, "llms.txt"),
+  `# Code World | كود وورلد
+
+> ${ABOUT}
+
+${LEGAL} السجل التجاري في قطر 259466، رخصة تجارة إلكترونية 351647. نخدم قطر والخليج والدول العربية، بالعربية والإنجليزية.
+
+## الخدمات
+${services.map((s) => `- ${s.title}: ${s.description} (${s.features.join("، ")})`).join("\n")}
+
+## الصفحات
+${routes.map((r) => `- [${r.title}](${base}${r.path}): ${r.description}`).join("\n")}
+
+## أسئلة شائعة
+${faqs.map((f) => `- ${f.q} ${f.a}`).join("\n")}
+
+## التواصل
+- واتساب وهاتف: ${PHONE}
+- البريد: ${EMAIL}
+- إنستجرام: ${INSTAGRAM}
+`,
+);
 if (origin)
   await writeFile(
     resolve(dist, "sitemap.xml"),
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((r) => `<url><loc>${escape(origin + r.path)}</loc></url>`).join("")}</urlset>`,
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((r) => `<url><loc>${escape(origin + r.path)}</loc><lastmod>${today}</lastmod></url>`).join("")}</urlset>`,
   );
 else {
   await rm(resolve(dist, "sitemap.xml"), { force: true });

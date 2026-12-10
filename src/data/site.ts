@@ -124,7 +124,7 @@ export const SERVICES = [
 ];
 
 // E-commerce licence (MOCI). Fill in once issued; it shows in the footer and policy pages.
-export const E_LICENSE_NUMBER = "";
+export const E_LICENSE_NUMBER = "351647";
 
 export const POLICY_UPDATED = "8 ديسمبر 2026";
 export const POLICY_LINKS = [

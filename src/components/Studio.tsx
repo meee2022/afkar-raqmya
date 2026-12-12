@@ -104,9 +104,75 @@ export function ProjectSkeletons({ selected = false }: { selected?: boolean }) {
     </div>
   );
 }
+/** Brand signature: thin gold arcs, repeated on dark sections. */
+export function GoldCurves({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      className={`gold-curves ${className}`}
+      viewBox="0 0 600 220"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {[0, 14, 28, 42].map((o) => (
+        <path
+          key={o}
+          d={`M0 ${200 - o} C 160 ${60 - o}, 380 ${40 - o}, 600 ${110 - o}`}
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Laptop with an optional phone overlapping it; images are real project screens. */
+export function DeviceStage({
+  laptop,
+  phone,
+  label,
+  priority = false,
+}: {
+  laptop: string;
+  phone?: string;
+  label: string;
+  priority?: boolean;
+}) {
+  return (
+    <div className="device-stage">
+      <div className="device-laptop">
+        <div className="device-screen">
+          <img
+            src={laptop}
+            alt={`واجهة ${label} على الكمبيوتر`}
+            width={1366}
+            height={850}
+            // React 18 only passes the lowercase attribute through.
+            {...(priority ? ({ fetchpriority: "high" } as object) : {})}
+            loading={priority ? undefined : "lazy"}
+          />
+        </div>
+        <div className="device-base" />
+      </div>
+      {phone && (
+        <div className="device-phone">
+          <img
+            src={phone}
+            alt={`واجهة ${label} على الجوال`}
+            width={540}
+            height={1099}
+            loading={priority ? undefined : "lazy"}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function StudioCta() {
   return (
     <section className="studio-cta">
+      <GoldCurves className="cta-curves" />
       <div className="container cta-inner">
         <div>
           <h2>كل فكرة تستحق عالمًا.</h2>
